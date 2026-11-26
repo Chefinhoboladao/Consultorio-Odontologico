@@ -3,12 +3,18 @@ const respNome = document.querySelector("span");
 const respLista = document.querySelector("pre");
 
 const urgencia = [];
-const pacientes =[];
+const pacientes = [];
 
 frm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const nome = frm.inPaciente.value;
+    const nome = frm.inPaciente.value.trim();
+
+    if (nome === "") {
+        alert("Informe o nome do paciente");
+        frm.inPaciente.focus();
+        return;
+    }
 
     pacientes.push(nome);
 
@@ -22,13 +28,13 @@ frm.addEventListener("submit", (e) => {
 
 frm.btUrgencia.addEventListener("click", () => {
 
-    if(!frm.checkValidity()) {
+    if(frm.inPaciente.value.trim() === "") {
         alert("Informe o nome do paciente");
         frm.inPaciente.focus()
         return;
     } 
 
-    const nome = frm.inPaciente.value;
+    const nome = frm.inPaciente.value.trim();
 
     urgencia.push(nome);
 
@@ -62,8 +68,8 @@ frm.btAtender.addEventListener("click", () => {
 function atualizarLista() {
     let lista = "";
 
-    urgencia.forEach((pacientes, i) => {
-        lista += `${i + 1}. ${pacientes} (Urgência)\n`;
+    urgencia.forEach((paciente, i) => {
+        lista += `${i + 1}. ${paciente} (Urgência)\n`;
     })
 
     pacientes.forEach((paciente, i) => {
